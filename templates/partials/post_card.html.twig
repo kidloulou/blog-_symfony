@@ -1,0 +1,35 @@
+<article class="card" style="display: flex; flex-direction: column; height: 100%;">
+
+
+    <h3 style="margin-bottom: 0.5rem;">
+        <a href="{{ path('blog_show', {id: post.id}) }}">{{ post.title|upper }}</a>
+    </h3>
+    
+    {% if post.category %}
+        <div style="margin-bottom: 0.5rem;">
+             <span style="background: var(--primary-color); padding: 0.1rem 0.5rem; border-radius: 4px; font-size: 0.75rem; color: white;">
+                {{ post.category.name }}
+             </span>
+        </div>
+    {% endif %}
+    
+    <div style="font-size: 0.85rem; color: #94a3b8; margin-bottom: 1rem;">
+        Par <span style="color: var(--accent-color);">{{ post.author }}</span> 
+        &bull; {{ post.createdAt|date('d/m/Y') }}
+    </div>
+
+    <!-- Exo 16: Badge Nouveau (si < 7 jours) -->
+    {% if date(post.createdAt) > date('-7 days') %}
+        <span style="position: absolute; top: 1rem; right: 1rem; background: var(--accent-color); color: white; padding: 0.25rem 0.5rem; border-radius: 0.25rem; font-size: 0.75rem; font-weight: bold;">
+            NOUVEAU
+        </span>
+    {% endif %}
+
+    <p style="color: #cbd5e1; flex: 1; margin-bottom: 1.5rem;">
+        {{ post.content|slice(0, 100) }}...
+    </p>
+
+    <a href="{{ path('blog_show', {id: post.id}) }}" class="btn" style="align-self: start; font-size: 0.9rem; padding: 0.5rem 1rem;">
+        Lire la suite
+    </a>
+</article>

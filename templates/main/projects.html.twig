@@ -1,0 +1,40 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mes Projets{% endblock %}
+
+{% block body %}
+    <div class="fade-in">
+        <h2 style="margin-bottom: 2rem;">Mes Dernières Réalisations</h2>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+            {% for project in projects %}
+                <article class="card" style="display: flex; flex-direction: column; overflow: hidden; padding: 0;">
+                    <div style="height: 200px; background-color: #334155; position: relative;">
+                        {% if project.image is defined %}
+                             <img src="{{ project.image }}" alt="{{ project.title }}" style="width: 100%; height: 100%; object-fit: cover;">
+                        {% else %}
+                             <div style="display: flex; align-items: center; justify-content: center; height: 100%; color: #64748b;">Pas d'image</div>
+                        {% endif %}
+                    </div>
+                    
+                    <div style="padding: 1.5rem; flex: 1; display: flex; flex-direction: column;">
+                        <h3 style="margin-bottom: 0.5rem; color: var(--text-color);">{{ project.title }}</h3>
+                        <p style="color: #cbd5e1; font-size: 0.95rem; margin-bottom: 1.5rem; flex: 1;">
+                            {{ project.description }}
+                        </p>
+                        
+                        <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: auto;">
+                            {% for tech in project.technologies %}
+                                <span style="background: rgba(99, 102, 241, 0.2); color: #818cf8; padding: 0.25rem 0.75rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 600;">
+                                    {{ tech }}
+                                </span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </article>
+            {% else %}
+                <p>Aucun projet à afficher pour le moment.</p>
+            {% endfor %}
+        </div>
+    </div>
+{% endblock %}

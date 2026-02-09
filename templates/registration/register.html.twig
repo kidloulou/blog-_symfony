@@ -1,0 +1,82 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Inscription{% endblock %}
+
+{% block body %}
+<div style="display: flex; justify-content: center; align-items: center; min-height: 80vh;">
+    <div class="card" style="width: 100%; max-width: 400px; padding: 2rem;">
+        {{ form_start(registrationForm) }}
+            
+            {% if form_errors(registrationForm) %}
+                <div class="alert alert-danger" style="background: rgba(239, 68, 68, 0.2); border: 1px solid rgba(239, 68, 68, 0.5); padding: 1rem; border-radius: 0.5rem; margin-bottom: 1.5rem; color: #fca5a5;">
+                    {{ form_errors(registrationForm) }}
+                </div>
+            {% endif %}
+
+            <h1 style="text-align: center; margin-bottom: 2rem; font-weight: 800; background: linear-gradient(to right, #60a5fa, #a855f7); -webkit-background-clip: text; color: transparent;">Inscription</h1>
+            
+            <div style="margin-bottom: 1.5rem;">
+                <label for="{{ registrationForm.username.vars.id }}" style="display: block; margin-bottom: 0.5rem; color: #e2e8f0;">Nom d'utilisateur</label>
+                {{ form_widget(registrationForm.username, {
+                    'attr': {
+                        'class': 'form-control',
+                        'style': 'width: 100%; padding: 0.75rem; border-radius: 0.5rem; border: 1px solid var(--glass-border); background: rgba(0,0,0,0.2); color: white; outline: none; transition: border-color 0.2s;'
+                    }
+                }) }}
+                <div style="color: #fca5a5; font-size: 0.875rem; margin-top: 0.25rem;">
+                    {{ form_errors(registrationForm.username) }}
+                </div>
+            </div>
+
+            <div style="margin-bottom: 1.5rem;">
+                <label for="{{ registrationForm.email.vars.id }}" style="display: block; margin-bottom: 0.5rem; color: #e2e8f0;">Email</label>
+                {{ form_widget(registrationForm.email, {
+                    'attr': {
+                        'class': 'form-control',
+                        'style': 'width: 100%; padding: 0.75rem; border-radius: 0.5rem; border: 1px solid var(--glass-border); background: rgba(0,0,0,0.2); color: white; outline: none; transition: border-color 0.2s;'
+                    }
+                }) }}
+                <div style="color: #fca5a5; font-size: 0.875rem; margin-top: 0.25rem;">
+                    {{ form_errors(registrationForm.email) }}
+                </div>
+            </div>
+
+            <div style="margin-bottom: 2rem;">
+                <label for="{{ registrationForm.plainPassword.vars.id }}" style="display: block; margin-bottom: 0.5rem; color: #e2e8f0;">Mot de passe</label>
+                {{ form_widget(registrationForm.plainPassword, {
+                    'attr': {
+                        'class': 'form-control',
+                        'style': 'width: 100%; padding: 0.75rem; border-radius: 0.5rem; border: 1px solid var(--glass-border); background: rgba(0,0,0,0.2); color: white; outline: none; transition: border-color 0.2s;'
+                    }
+                }) }}
+                <div style="color: #fca5a5; font-size: 0.875rem; margin-top: 0.25rem;">
+                    {{ form_errors(registrationForm.plainPassword) }}
+                </div>
+            </div>
+
+            <div style="margin-bottom: 2rem; display: flex; align-items: start; gap: 0.5rem;">
+                {{ form_widget(registrationForm.agreeTerms, {
+                    'attr': {
+                        'style': 'margin-top: 0.25rem;'
+                    }
+                }) }}
+                <label for="{{ registrationForm.agreeTerms.vars.id }}" style="color: #cbd5e1; font-size: 0.875rem; line-height: 1.4;">
+                    J'accepte les conditions d'utilisation
+                </label>
+                <div style="color: #fca5a5; font-size: 0.875rem;">
+                     {{ form_errors(registrationForm.agreeTerms) }}
+                </div>
+            </div>
+
+            <button class="btn" type="submit" style="width: 100%; padding: 0.75rem; font-size: 1rem;">
+                S'inscrire
+            </button>
+            
+            <div style="margin-top: 1.5rem; text-align: center;">
+                 <p style="font-size: 0.875rem; color: #94a3b8;">Déjà un compte ? <a href="{{ path('app_login') }}" style="color: var(--primary-color);">Se connecter</a></p>
+            </div>
+
+        {{ form_end(registrationForm) }}
+    </div>
+</div>
+{% endblock %}

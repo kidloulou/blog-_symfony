@@ -1,0 +1,62 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Liste des Articles{% endblock %}
+
+{% block body %}
+    <div class="fade-in">
+        <h1 style="margin-bottom: 2rem;">Administration des Articles</h1>
+
+        <a href="{{ path('app_article_new') }}" class="btn" style="margin-bottom: 1rem; display: inline-block;">Créer un nouvel article</a>
+
+        <div class="card" style="overflow-x: auto;">
+            <table style="width: 100%; border-collapse: collapse;">
+                <thead>
+                    <tr style="text-align: left; border-bottom: 1px solid var(--glass-border);">
+                        <th style="padding: 1rem;">Id</th>
+                        <th style="padding: 1rem;">Image</th>
+                        <th style="padding: 1rem;">Titre</th>
+                        <th style="padding: 1rem;">Statut</th>
+                        <th style="padding: 1rem;">Créé le</th>
+                        <th style="padding: 1rem;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for article in pagination %}
+                    <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+                        <td style="padding: 1rem;">{{ article.id }}</td>
+                        <td style="padding: 1rem;">
+                            {% if article.image %}
+                                <img src="{{ asset(article.image) }}" alt="Img" style="width: 50px; height: 50px; object-fit: cover; border-radius: 4px;">
+                            {% else %}
+                                <span style="color: grey;">-</span>
+                            {% endif %}
+                        </td>
+                        <td style="padding: 1rem;">{{ article.title }}</td>
+                        <td style="padding: 1rem;">
+                            {% if article.status == 'published' %}
+                                <span style="color: #34d399;">Publié</span>
+                            {% elseif article.status == 'archived' %}
+                                <span style="color: #94a3b8;">Archivé</span>
+                            {% else %}
+                                <span style="color: #fbbf24;">Brouillon</span>
+                            {% endif %}
+                        </td>
+                        <td style="padding: 1rem;">{{ article.createdAt ? article.createdAt|date('Y-m-d') : '' }}</td>
+                        <td style="padding: 1rem;">
+                            <a href="{{ path('app_article_edit', {'id': article.id}) }}" style="color: var(--primary-color); margin-right: 0.5rem;">Éditer</a>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="6" style="padding: 1rem; text-align: center;">aucun enregistrement trouvé</td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div style="margin-top: 2rem; display: flex; justify-content: center;">
+             {{ knp_pagination_render(pagination) }}
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Contact{% endblock %}
+
+{% block body %}
+<div style="display: flex; justify-content: center; align-items: center; min-height: 80vh;">
+    <div class="card" style="width: 100%; max-width: 500px; padding: 2rem;">
+        <h1 style="text-align: center; margin-bottom: 2rem; font-weight: 800; background: linear-gradient(to right, #60a5fa, #a855f7); -webkit-background-clip: text; color: transparent;">Contactez-nous</h1>
+        
+        <form action="#" method="post">
+            <div style="margin-bottom: 1.5rem;">
+                <label for="name" style="display: block; margin-bottom: 0.5rem; color: var(--text-color);">Nom</label>
+                <input type="text" id="name" name="name" required class="form-control"
+                       style="width: 100%; padding: 0.75rem; border-radius: 0.5rem; border: 1px solid var(--glass-border); background: rgba(0,0,0,0.05); outline: none; transition: border-color 0.2s;">
+            </div>
+
+            <div style="margin-bottom: 1.5rem;">
+                <label for="email" style="display: block; margin-bottom: 0.5rem; color: var(--text-color);">Email</label>
+                <input type="email" id="email" name="email" required class="form-control"
+                       style="width: 100%; padding: 0.75rem; border-radius: 0.5rem; border: 1px solid var(--glass-border); background: rgba(0,0,0,0.05); outline: none; transition: border-color 0.2s;">
+            </div>
+
+            <div style="margin-bottom: 2rem;">
+                <label for="message" style="display: block; margin-bottom: 0.5rem; color: var(--text-color);">Message</label>
+                <textarea id="message" name="message" rows="5" required class="form-control"
+                          style="width: 100%; padding: 0.75rem; border-radius: 0.5rem; border: 1px solid var(--glass-border); background: rgba(0,0,0,0.05); outline: none; transition: border-color 0.2s;"></textarea>
+            </div>
+
+            <button type="submit" class="btn" style="width: 100%; padding: 0.75rem; font-size: 1rem;">
+                Envoyer
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}

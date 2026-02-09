@@ -1,0 +1,42 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Blog{% endblock %}
+
+{% block body %}
+    <div class="fade-in">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+            <h2>Nos Articles</h2>
+            
+
+            <form action="{{ path('blog_list') }}" method="get" style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                <select name="category" onchange="this.form.submit()" style="padding: 0.5rem; border-radius: 0.25rem; border: 1px solid var(--glass-border); background: var(--card-bg); color: var(--text-color);">
+                    <option value="">Toutes les catégories</option>
+                    {% for cat in categories %}
+                        <option value="{{ cat.id }}" {{ app.request.query.get('category') == cat.id ? 'selected' : '' }}>{{ cat.name }}</option>
+                    {% endfor %}
+                </select>
+
+                <input type="text" name="q" placeholder="Rechercher..." value="{{ app.request.query.get('q') }}" 
+                       style="padding: 0.5rem; border-radius: 0.25rem; border: 1px solid var(--glass-border); background: var(--card-bg); color: var(--text-color);">
+                <button type="submit" class="btn" style="padding: 0.5rem 1rem;">🔍</button>
+            </form>
+        </div>
+
+        {% if pagination|length == 0 %}
+            {% include 'partials/alert.html.twig' with {'type': 'info', 'message': 'Aucun article trouvé.'} %}
+        {% else %}
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+                {% for post in pagination %}
+                    <div style="position: relative;">
+                        {% include 'partials/post_card.html.twig' with {'post': post} %}
+                    </div>
+                {% endfor %}
+            </div>
+
+
+            <div style="margin-top: 3rem; display: flex; justify-content: center;">
+                {{ knp_pagination_render(pagination) }}
+            </div>
+        {% endif %}
+    </div>
+{% endblock %}

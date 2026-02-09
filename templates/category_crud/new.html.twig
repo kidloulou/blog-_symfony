@@ -1,0 +1,15 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nouvelle Catégorie{% endblock %}
+
+{% block body %}
+    <div class="fade-in" style="max-width: 600px; margin: 0 auto;">
+        <h1>Créer une nouvelle Catégorie</h1>
+
+        <div class="card" style="margin-top: 2rem;">
+            {{ include('category_crud/_form.html.twig') }}
+        </div>
+
+        <a href="{{ path('app_category_index') }}" style="margin-top: 1rem; display: inline-block;">Retour à la liste</a>
+    </div>
+{% endblock %}

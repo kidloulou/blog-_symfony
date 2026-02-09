@@ -2,16 +2,76 @@
 <html>
     <head>
         <meta charset="UTF-8">
-        <title>{% block title %}Welcome!{% endblock %}</title>
-        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>">
+        <title>{% block title %}Symfony Blog{% endblock %}</title>
+        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>📝</text></svg>">
+        
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;700;800&display=swap" rel="stylesheet">
+        
         {% block stylesheets %}
+            {{ importmap('app') }}
         {% endblock %}
 
         {% block javascripts %}
-            {% block importmap %}{{ importmap('app') }}{% endblock %}
+            {{ importmap('app') }}
         {% endblock %}
     </head>
-    <body>
-        {% block body %}{% endblock %}
+    <body class="flex flex-col min-h-screen">
+
+        <header>
+            <nav>
+
+
+                <ul class="nav-links">
+                    <li>
+                        <a href="{{ path('home') }}" class="nav-link {% if app.request.attributes.get('_route') == 'home' %}active{% endif %}">
+                            Accueil
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ path('blog_list') }}" class="nav-link {% if app.request.attributes.get('_route') starts with 'blog_' %}active{% endif %}">
+                            Blog
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ path('contact') }}" class="nav-link {% if app.request.attributes.get('_route') == 'contact' %}active{% endif %}">
+                            Contact
+                        </a>
+                    </li>
+                    
+                    {% if app.user %}
+                        {% if is_granted('ROLE_ADMIN') %}
+                            <li>
+                                <a href="{{ path('app_article_index') }}" class="nav-link" style="color: #ef4444;">Admin</a>
+                            </li>
+                        {% endif %}
+                        <li>
+                            <a href="{{ path('app_logout') }}" class="nav-link">Déconnexion</a>
+                        </li>
+                    {% else %}
+                        <li>
+                            <a href="{{ path('app_login') }}" class="nav-link">Connexion</a>
+                        </li>
+                    {% endif %}
+                </ul>
+            </nav>
+        </header>
+
+
+        <main>
+            {% for label, messages in app.flashes %}
+                {% for message in messages %}
+                    {% include 'partials/alert.html.twig' with {'type': label, 'message': message} %}
+                {% endfor %}
+            {% endfor %}
+
+            {% block body %}{% endblock %}
+        </main>
+
+
+        <footer>
+            <p>&copy; {{ 'now'|date('Y') }} - Site fait par louis .</p>
+        </footer>
     </body>
 </html>

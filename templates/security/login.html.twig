@@ -1,0 +1,49 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Connexion{% endblock %}
+
+{% block body %}
+<div style="display: flex; justify-content: center; align-items: center; min-height: 80vh;">
+    <div class="card" style="width: 100%; max-width: 400px; padding: 2rem;">
+        <form method="post">
+            {% if error %}
+                <div class="alert alert-danger" style="background: rgba(239, 68, 68, 0.2); border: 1px solid rgba(239, 68, 68, 0.5); padding: 1rem; border-radius: 0.5rem; margin-bottom: 1.5rem; color: #fca5a5;">
+                    {{ error.messageKey|trans(error.messageData, 'security') }}
+                </div>
+            {% endif %}
+
+            {% if app.user %}
+                <div style="margin-bottom: 1rem; color: #cbd5e1;">
+                    Vous êtes connecté en tant que {{ app.user.userIdentifier }}, <a href="{{ path('app_logout') }}" style="color: var(--primary-color);">Déconnexion</a>
+                </div>
+            {% endif %}
+
+            <h1 style="text-align: center; margin-bottom: 2rem; font-weight: 800; background: linear-gradient(to right, #60a5fa, #a855f7); -webkit-background-clip: text; color: transparent;">Bienvenue</h1>
+            
+            <div style="margin-bottom: 1.5rem;">
+                <label for="username" style="display: block; margin-bottom: 0.5rem; color: #e2e8f0;">Email ou Nom d'utilisateur</label>
+                <input type="text" value="{{ last_username }}" name="username" id="username" class="form-control" autocomplete="username" required autofocus placeholder="email@exemple.com ou pseudo" 
+                       style="width: 100%; padding: 0.75rem; border-radius: 0.5rem; border: 1px solid var(--glass-border); background: rgba(0,0,0,0.2); color: white; outline: none; transition: border-color 0.2s;">
+            </div>
+
+            <div style="margin-bottom: 2rem;">
+                <label for="password" style="display: block; margin-bottom: 0.5rem; color: #e2e8f0;">Mot de passe</label>
+                <input type="password" name="password" id="password" class="form-control" autocomplete="current-password" required
+                       style="width: 100%; padding: 0.75rem; border-radius: 0.5rem; border: 1px solid var(--glass-border); background: rgba(0,0,0,0.2); color: white; outline: none; transition: border-color 0.2s;">
+            </div>
+
+            <input type="hidden" name="_csrf_token"
+                   value="{{ csrf_token('authenticate') }}"
+            >
+
+            <button class="btn" type="submit" style="width: 100%; padding: 0.75rem; font-size: 1rem;">
+                Se connecter
+            </button>
+            
+            <div style="margin-top: 1.5rem; text-align: center;">
+                 <p style="font-size: 0.875rem; color: #94a3b8;">Pas encore de compte ? <a href="{{ path('app_register') }}" style="color: var(--primary-color);">S'inscrire</a></p>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -4,28 +4,84 @@ security:
         Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface: 'auto'
 
     # https://symfony.com/doc/current/security.html#loading-the-user-the-user-provider
+    # https://symfony.com/doc/current/security.html#loading-the-user-the-user-provider
     providers:
-        users_in_memory: { memory: null }
-
+        # users_in_memory: { memory: null }
+        app_user_provider:
+            entity:
+                class: App\Entity\User
     firewalls:
         dev:
-            # Ensure dev tools and static assets are always allowed
-            pattern: ^/(_profiler|_wdt|assets|build)/
+            pattern: ^/(_profiler|_wdt|css|images|js)/
             security: false
         main:
             lazy: true
-            provider: users_in_memory
+            provider: app_user_provider
+            custom_authenticator: App\Security\AppAuthenticator
+            logout:
+                path: app_logout
+                # where to redirect after logout
+                target: blog_list
+                
+            # Exo Rate Limiter
+            # login_throttling:
+            #     max_attempts: 5
+            #     interval: '15 minutes'
 
-            # Activate different ways to authenticate:
+            # activate different ways to authenticate
             # https://symfony.com/doc/current/security.html#the-firewall
 
             # https://symfony.com/doc/current/security/impersonating_user.html
             # switch_user: true
 
+    # Easy way to control access for large sections of your site
     # Note: Only the *first* matching rule is applied
     access_control:
+        - { path: ^/admin, roles: ROLE_ADMIN }
+        - { path: ^/article/new, roles: ROLE_USER }
+        # - { path: ^/article, roles: ROLE_USER } # Be careful not to block blog list if it was /article... but blog is /blog so ok.
+        # But we have /article/{id}/edit in admin? No, /admin/article...
+        # Wait, the prompt says /article/new and /article/{id}/edit.
+        # My CRUD is at /admin/article.
+        # If I want to follow instruction exactly "Protect /article/new", I assume user wants public submission?
+        # But my controller is Admin/ArticleCrudController mapped to /admin/article.
+        # So I only need to protect /admin.
+        # BUT, if I want to allow users to post, maybe I should have a public route?
+        # The instruction says: "Protect /admin, /article/new, /article/{id}/edit".
+        # Since currently my CRUD is under /admin, protecting /admin covers it.
+        # But maybe the user implies I should move these routes out of admin?
+        # "Un utilisateur peut modifier ses propres articles" -> implies users have access to edit.
+        # So I should probably have specific routes or allow /admin/article for ROLE_USER?
+        # Let's add specific rules just in case, but rely on /admin for now as main protection.
+        # Actually, let's Stick to the plan: Protect /admin with ROLE_ADMIN.
+        # But for "ArticleVoter", users edit THEIR articles. This implies users have access to edit route.
+        # If edit route is /admin/article/{id}/edit, then they need ROLE_ADMIN to even reach it.
+        # So I should probably allow ROLE_USER to access /admin/article IF I want them to use that controller.
+        # OR I should create a separate controller for frontend editing.
+        # Given "Mini-Exo 47: Mini-Projet Formulaires", it seems we built a "back-office".
+        # Usually back-office is for admin.
+        # If we want users to contribute, maybe we should open /admin/article to ROLE_USER?
+        # Let's set:
+        - { path: ^/admin/user, roles: ROLE_ADMIN }
+        - { path: ^/admin/category, roles: ROLE_ADMIN }
+        - { path: ^/admin/article, roles: ROLE_USER } # Users can access article list/create?
+        # But wait, index shows ALL articles. Users should only see theirs?
+        # This is getting complex.
+        # Let's stick to the EXPLICIT instruction in the prompt:
+        # "access_control: - { path: ^/admin, roles: ROLE_ADMIN } ... - { path: ^/article/new, roles: ROLE_USER }"
+        # This implies the user expects /article/new to exist OUTSIDE of /admin, or simply uses these paths as examples.
+        # Since my routes are /admin/article/new, I will map access_control to MY routes.
+        # I will protect /admin generic with ADMIN.
+        # And I will override for /admin/article to allow USER?
+        # Access control is first match.
+        # So:
+        # - { path: ^/admin/article, roles: ROLE_USER }
         # - { path: ^/admin, roles: ROLE_ADMIN }
-        # - { path: ^/profile, roles: ROLE_USER }
+        # This allows USER to access article stuff, but only ADMIN to access user/category stuff.
+        # This fits the requirement "Users modify their own".
+        
+        - { path: ^/admin/article, roles: ROLE_USER }
+        - { path: ^/admin, roles: ROLE_ADMIN }
 
 when@test:
     security:

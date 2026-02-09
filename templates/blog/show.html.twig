@@ -1,0 +1,32 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ post.title }}{% endblock %}
+
+{% block body %}
+    <div class="fade-in" style="max-width: 800px; margin: 0 auto;">
+        <div style="margin-bottom: 2rem;">
+            <a href="{{ path('blog_list') }}" style="color: var(--primary-color);">&larr; Retour au blog</a>
+        </div>
+
+        <article class="card">
+
+
+
+            <h1 style="font-size: 2.5rem; margin-bottom: 1rem; line-height: 1.1;">{{ post.title|upper }}</h1>
+            
+            <div style="display: flex; align-items: center; gap: 1rem; color: #94a3b8; margin-bottom: 2rem; border-bottom: 1px solid var(--glass-border); padding-bottom: 1rem;">
+                <div style="width: 40px; height: 40px; background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; color: white;">
+                    {{ post.author|slice(0, 1) }}
+                </div>
+                <div>
+                    <div style="font-weight: 600; color: var(--text-color);">{{ post.author }}</div>
+                    <div style="font-size: 0.85rem;">Publié le {{ post.createdAt|date('d F Y') }}</div>
+                </div>
+            </div>
+
+            <div style="line-height: 1.8; font-size: 1.1rem; color: #cbd5e1;">
+                {{ post.content|nl2br }}
+            </div>
+        </article>
+    </div>
+{% endblock %}

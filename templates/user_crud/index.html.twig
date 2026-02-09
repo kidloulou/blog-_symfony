@@ -1,0 +1,40 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Liste des Utilisateurs{% endblock %}
+
+{% block body %}
+    <div class="fade-in">
+        <h1 style="margin-bottom: 2rem;">Administration des Utilisateurs</h1>
+
+        <a href="{{ path('app_user_new') }}" class="btn" style="margin-bottom: 1rem; display: inline-block;">Créer un nouvel utilisateur</a>
+
+        <div class="card" style="overflow-x: auto;">
+            <table style="width: 100%; border-collapse: collapse;">
+                <thead>
+                    <tr style="text-align: left; border-bottom: 1px solid var(--glass-border);">
+                        <th style="padding: 1rem;">Id</th>
+                        <th style="padding: 1rem;">Nom d'utilisateur</th>
+                        <th style="padding: 1rem;">Email</th>
+                        <th style="padding: 1rem;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for user in users %}
+                    <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+                        <td style="padding: 1rem;">{{ user.id }}</td>
+                        <td style="padding: 1rem;">{{ user.username }}</td>
+                        <td style="padding: 1rem;">{{ user.email }}</td>
+                        <td style="padding: 1rem;">
+                            <a href="{{ path('app_user_edit', {'id': user.id}) }}" style="color: var(--primary-color); margin-right: 0.5rem;">Éditer</a>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="4" style="padding: 1rem; text-align: center;">aucun enregistrement trouvé</td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+{% endblock %}

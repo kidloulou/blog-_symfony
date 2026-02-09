@@ -1,0 +1,34 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Contact{% endblock %}
+
+{% block body %}
+    <div class="fade-in">
+        <h2>Me Contacter</h2>
+        
+        <div class="card" style="margin-top: 2rem; max-width: 600px; margin-left: auto; margin-right: auto;">
+            <p style="margin-bottom: 2rem; text-align: center;">
+                Vous avez un projet ou une question ? N'hésitez pas à me contacter !
+            </p>
+            
+            <div style="display: grid; gap: 1rem;">
+                <div style="padding: 1rem; background: rgba(255,255,255,0.03); border-radius: 0.5rem; display: flex; align-items: center; gap: 1rem;">
+                    <span style="font-size: 1.5rem;">📧</span>
+                    <span>contact@mondomaine.dev</span>
+                </div>
+                <div style="padding: 1rem; background: rgba(255,255,255,0.03); border-radius: 0.5rem; display: flex; align-items: center; gap: 1rem;">
+                    <span style="font-size: 1.5rem;">📱</span>
+                    <span>+33 6 12 34 56 78</span>
+                </div>
+                <div style="padding: 1rem; background: rgba(255,255,255,0.03); border-radius: 0.5rem; display: flex; align-items: center; gap: 1rem;">
+                    <span style="font-size: 1.5rem;">📍</span>
+                    <span>Paris, France</span>
+                </div>
+            </div>
+
+            <div style="margin-top: 2rem; text-align: center;">
+                <a href="mailto:contact@mondomaine.dev" class="btn">Envoyer un message</a>
+            </div>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil{% endblock %}
+
+{% block body %}
+    <div class="hero fade-in">
+        <h1>Bienvenue sur mon Blog Symfony</h1>
+        <p>Découvrez nos derniers articles et tutoriels.</p>
+        
+        <div style="margin-top: 2rem;">
+            <a href="{{ path('blog_list') }}" class="btn">Lire le Blog</a>
+        </div>
+    </div>
+{% endblock %}

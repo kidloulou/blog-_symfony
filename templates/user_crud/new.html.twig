@@ -1,0 +1,15 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nouvel Utilisateur{% endblock %}
+
+{% block body %}
+    <div class="fade-in" style="max-width: 600px; margin: 0 auto;">
+        <h1>Créer un nouvel Utilisateur</h1>
+
+        <div class="card" style="margin-top: 2rem;">
+            {{ include('user_crud/_form.html.twig') }}
+        </div>
+
+        <a href="{{ path('app_user_index') }}" style="margin-top: 1rem; display: inline-block;">Retour à la liste</a>
+    </div>
+{% endblock %}

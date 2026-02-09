@@ -1,0 +1,22 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil - Mon Portfolio{% endblock %}
+
+{% block body %}
+    <div class="hero fade-in">
+        <h1>Bienvenue sur mon site Symfony</h1>
+        <p>Explorez l'univers du développement web moderne avec élégance.</p>
+        
+        <div style="margin-top: 2rem;">
+            <a href="{{ path('app_projects') }}" class="btn">Voir mes projets</a>
+        </div>
+    </div>
+
+    <!-- Mini-Exo 5: Variables Dynamiques -->
+    <div class="card fade-in" style="margin-top: 3rem; text-align: center; animation-delay: 0.2s;">
+        <h3>Zone Dynamique</h3>
+        <p style="font-size: 1.1rem; color: #a5b4fc; margin-top: 1rem;">
+            Bonjour <strong>{{ firstname }}</strong>, aujourd'hui nous sommes le <strong>{{ date }}</strong>.
+        </p>
+    </div>
+{% endblock %}

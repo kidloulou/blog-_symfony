@@ -1,0 +1,9 @@
+{{ form_start(form) }}
+    <div style="margin-bottom: 1rem;">
+        {{ form_label(form.name, null, {'label_attr': {'style': 'display: block; margin-bottom: 0.5rem;'}}) }}
+        {{ form_widget(form.name, {'attr': {'style': 'width: 100%; padding: 0.5rem; background: rgba(0,0,0,0.05); border: 1px solid var(--glass-border);'}}) }}
+        <div style="color: #ef4444; font-size: 0.875rem; margin-top: 0.25rem;">{{ form_errors(form.name) }}</div>
+    </div>
+    
+    <button class="btn">{{ button_label|default('Enregistrer') }}</button>
+{{ form_end(form) }}

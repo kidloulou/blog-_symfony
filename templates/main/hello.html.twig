@@ -1,0 +1,15 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Bonjour !{% endblock %}
+
+{% block body %}
+    <div class="fade-in" style="display: flex; justify-content: center; align-items: center; min-height: 50vh;">
+        <div class="card" style="text-align: center; padding: 3rem;">
+            <h1>Bonjour <span style="color: var(--primary-color);">{{ name }}</span> !</h1>
+            <p style="margin-top: 1rem;">Ravi de vous rencontrer sur cette route paramétrée.</p>
+            <div style="margin-top: 2rem;">
+                <a href="{{ path('app_home') }}" class="btn">Retour à l'accueil</a>
+            </div>
+        </div>
+    </div>
+{% endblock %}
